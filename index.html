@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Jannatul Ferdous Minha</title>
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#16070d',
+            burgundy: '#2a0d19',
+            plum: '#3d1324',
+            rose: '#d48a9c',
+            blush: '#f5d0d6',
+            gold: '#d4af37',
+            champagne: '#f3e5ab',
+            ivory: '#fdf8f3',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Poppins"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base styling & smooth scroll */
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top center, #3b1121 0%, #1d0811 45%, #110409 100%);
+      color: #fdf8f3;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Gold shimmer text */
+    .text-gold-shimmer {
+      background: linear-gradient(120deg, #f3e5ab 0%, #d4af37 45%, #fff5d6 55%, #c59b27 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Glowing Button */
+    .btn-royal {
+      background: linear-gradient(135deg, #d4af37 0%, #b88a1e 50%, #e6c665 100%);
+      color: #1a070f;
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.35);
+      transition: all 0.35s ease;
+    }
+    .btn-royal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 36px rgba(212, 175, 55, 0.55);
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: rgba(42, 13, 25, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Arched Photo Frame */
+    .arch-frame {
+      border-radius: 999px 999px 24px 24px;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      padding: 8px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.25), rgba(42, 13, 25, 0.3));
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(212, 175, 55, 0.15);
+    }
+    .arch-inner {
+      border-radius: 999px 999px 18px 18px;
+      overflow: hidden;
+    }
+
+    /* Page View Transitions */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .page-view.active {
+      display: block;
+      animation: fadeSlideIn 0.7s forwards ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Floating Navigation Bar */
+    .nav-pill {
+      background: rgba(22, 7, 13, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+    }
+    .nav-link.active {
+      background: rgba(212, 175, 55, 0.18);
+      color: #f3e5ab;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    /* Envelope Animation */
+    .envelope-wrapper {
+      perspective: 1000px;
+    }
+    .envelope-card {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .letter-paper {
+      background: linear-gradient(180deg, #fdf8f3 0%, #f7ece1 100%);
+      color: #2b121c;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Candle flame animation */
+    .flame {
+      width: 14px;
+      height: 24px;
+      background: radial-gradient(ellipse at bottom, #fff6c2 0%, #ffbe3b 45%, #e85d04 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 18px #ffbe3b, 0 0 32px rgba(255, 190, 59, 0.6);
+      animation: flicker 1.4s infinite alternate ease-in-out;
+      transform-origin: bottom center;
+    }
+    .flame.extinguished {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+      transition: all 0.5s ease;
+      animation: none;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      50% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.9; }
+    }
+
+    /* Ambient Canvas */
+    #ambient-canvas, #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambient-canvas { z-index: 0; }
+    #confetti-canvas { z-index: 60; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #16070d; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 99px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- Background Floating Bokeh & Rose Petals Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-32 min-h-screen flex flex-col justify-center">
+
+    <!-- ==========================================
+         PAGE 1: HOME / COVER (#home)
+    =========================================== -->
+    <section id="home" class="page-view active">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Text Column -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6 order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/35 bg-plum/50 text-champagne text-xs tracking-[0.22em] uppercase">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+            <span>Born December 26, 2000 • Fajr Time</span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-cormorant italic text-2xl sm:text-3xl text-blush/90">
+              Happy Birthday, My Queen
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight text-gold-shimmer">
+              Jannatul Ferdous Minha
+            </h1>
+          </div>
+
+          <p class="font-cormorant text-xl sm:text-2xl text-ivory/85 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            “From two strangers on <span class="text-champagne italic">two strangers.bd</span> to a love that feels a thousand years old.”
+          </p>
+
+          <p class="text-sm sm:text-base text-ivory/65 leading-relaxed max-w-lg mx-auto lg:mx-0 font-light">
+            Today the world celebrates the day an angel arrived on Earth. I made this little sanctuary of words just for you—to remind you how deeply cherished, admired, and loved you are.
+          </p>
+
+          <p class="font-cormorant italic text-lg text-champagne/90">
+            Dedicated with all my heart by <span class="text-gold not-italic font-semibold">Sajjad Hossain Mahir</span>
+          </p>
+
+          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <button onclick="navigateTo('story')" class="btn-royal px-8 py-4 rounded-full font-medium text-sm tracking-wider uppercase flex items-center gap-2.5 w-full sm:w-auto justify-center">
+              <span>Open My Heart</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+
+            <button onclick="navigateTo('letter')" class="px-7 py-4 rounded-full border border-gold/35 text-champagne hover:bg-gold/10 transition text-sm tracking-wider uppercase flex items-center gap-2 w-full sm:w-auto justify-center">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Read My Letter</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Arched Photo Frame Column -->
+        <div class="lg:col-span-5 flex flex-col items-center order-1 lg:order-2">
+          <div class="arch-frame w-72 sm:w-80">
+            <div class="arch-inner relative aspect-[3/4] bg-burgundy/80 group">
+              <!-- Photo Frame -->
+              <img
+                id="minha-photo"
+                src="minha.jpg"
+                alt="Jannatul Ferdous Minha"
+                class="w-full h-full object-cover transition duration-700 group-hover:scale-105"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x800/2a0d19/f3e5ab?text=Jannatul+Ferdous%0AMinha';"
+              />
+
+              <!-- Subtle bottom gradient overlay -->
+              <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-midnight/90 via-midnight/40 to-transparent flex flex-col justify-end p-4 text-center">
+                <p class="font-cormorant italic text-champagne text-lg">Forever My Favorite Person</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: OUR STORY (#story)
+    =========================================== -->
+    <section id="story" class="page-view">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <p class="text-xs tracking-[0.25em] uppercase text-gold">Chapter One • Destiny</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-gold-shimmer font-bold">
+          Two Strangers, One Soul
+        </h2>
+        <p class="font-cormorant italic text-xl text-blush/90">
+          How a random moment became the most beautiful chapter of my life.
+        </p>
+      </div>
+
+      <!-- Romantic Timeline -->
+      <div class="relative max-w-3xl mx-auto space-y-8">
+        <!-- Vertical Gold Line -->
+        <div class="hidden sm:block absolute left-1/2 top-4 bottom-4 w-px bg-gradient-to-b from-transparent via-gold/50 to-transparent -translate-x-1/2"></div>
+
+        <!-- Milestone 1 -->
+        <div class="relative flex flex-col sm:flex-row items-center gap-6">
+          <div class="sm:w-1/2 sm:text-right sm:pr-8">
+            <div class="glass-card p-6 rounded-2xl">
+              <div class="inline-flex items-center gap-1.5 text-gold text-xs uppercase tracking-widest mb-2">
+                <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                <span>The Unexpected Beginning</span>
+              </div>
+              <h3 class="font-serif text-xl text-ivory mb-2">two strangers.bd</h3>
+              <p class="text-sm text-ivory/75 leading-relaxed font-light">
+                Out of millions of passing moments and endless conversations online, fate quietly brought me to you on <span class="text-champagne">two strangers.bd</span>. What looked like a random encounter turned out to be the greatest blessing my heart never knew it was waiting for.
+              </p>
+            </div>
+          </div>
+          <div class="hidden sm:flex w-10 h-10 rounded-full bg-burgundy border border-gold/60 items-center justify-center z-10 shadow-lg shadow-gold/20">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold"></i>
+          </div>
+          <div class="sm:w-1/2"></div>
+        </div>
+
+        <!-- Milestone 2 -->
+        <div class="relative flex flex-col sm:flex-row items-center gap-6">
+          <div class="sm:w-1/2 order-2 sm:order-1"></div>
+          <div class="hidden sm:flex w-10 h-10 rounded-full bg-burgundy border border-gold/60 items-center justify-center z-10 shadow-lg shadow-gold/20 order-1 sm:order-2">
+            <i data-lucide="heart" class="w-4 h-4 text-rose"></i>
+          </div>
+          <div class="sm:w-1/2 sm:pl-8 order-3">
+            <div class="glass-card p-6 rounded-2xl">
+              <div class="inline-flex items-center gap-1.5 text-gold text-xs uppercase tracking-widest mb-2">
+                <i data-lucide="infinity" class="w-3.5 h-3.5"></i>
+                <span>Mirrored Minds</span>
+              </div>
+              <h3 class="font-serif text-xl text-ivory mb-2">Every Thought & Vision Matching</h3>
+              <p class="text-sm text-ivory/75 leading-relaxed font-light">
+                With every message, I was amazed. Our personalities clicked effortlessly, our thoughts echoed each other, and our visions for life aligned like two halves of the exact same soul finding their way back home.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative flex flex-col sm:flex-row items-center gap-6">
+          <div class="sm:w-1/2 sm:text-right sm:pr-8">
+            <div class="glass-card p-6 rounded-2xl">
+              <div class="inline-flex items-center gap-1.5 text-gold text-xs uppercase tracking-widest mb-2">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                <span>Timeless Connection</span>
+              </div>
+              <h3 class="font-serif text-xl text-ivory mb-2">A Thousand Years Old</h3>
+              <p class="text-sm text-ivory/75 leading-relaxed font-light">
+                Suddenly I met you, and it didn’t feel like the first time at all. It felt like I have known you for <span class="text-champagne italic">a thousand years</span>—every laugh familiar, every silence comforting, every word effortlessly right.
+              </p>
+            </div>
+          </div>
+          <div class="hidden sm:flex w-10 h-10 rounded-full bg-burgundy border border-gold/60 items-center justify-center z-10 shadow-lg shadow-gold/20">
+            <i data-lucide="star" class="w-4 h-4 text-gold"></i>
+          </div>
+          <div class="sm:w-1/2"></div>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="relative flex flex-col sm:flex-row items-center gap-6">
+          <div class="sm:w-1/2 order-2 sm:order-1"></div>
+          <div class="hidden sm:flex w-10 h-10 rounded-full bg-burgundy border border-gold/60 items-center justify-center z-10 shadow-lg shadow-gold/20 order-1 sm:order-2">
+            <i data-lucide="crown" class="w-4 h-4 text-gold"></i>
+          </div>
+          <div class="sm:w-1/2 sm:pl-8 order-3">
+            <div class="glass-card p-6 rounded-2xl">
+              <div class="inline-flex items-center gap-1.5 text-gold text-xs uppercase tracking-widest mb-2">
+                <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                <span>My Safe Haven</span>
+              </div>
+              <h3 class="font-serif text-xl text-ivory mb-2">From Stranger to My Best Friend</h3>
+              <p class="text-sm text-ivory/75 leading-relaxed font-light">
+                You went from being a complete stranger to becoming my best friend, my safe haven, my calm in every storm, and my favorite person in the entire world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Page CTA -->
+      <div class="text-center mt-12">
+        <button onclick="navigateTo('letter')" class="btn-royal px-8 py-3.5 rounded-full text-sm tracking-wider uppercase inline-flex items-center gap-2">
+          <span>Open Your Birthday Letter</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: BIRTHDAY LETTER (#letter)
+    =========================================== -->
+    <section id="letter" class="page-view">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <p class="text-xs tracking-[0.25em] uppercase text-gold">Chapter Two • Written With Love</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-gold-shimmer font-bold">
+          For My Queen
+        </h2>
+        <p class="font-cormorant italic text-xl text-blush/90">
+          Tap the royal wax seal to open your birthday letter.
+        </p>
+      </div>
+
+      <div class="max-w-2xl mx-auto envelope-wrapper">
+        <!-- Sealed Envelope State -->
+        <div id="envelope-closed" onclick="openLetter()" class="glass-card rounded-3xl p-8 sm:p-14 text-center cursor-pointer hover:border-gold/60 transition duration-500 group">
+          <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-[#8c1d3b] to-[#4d0d1f] border-2 border-gold/70 flex items-center justify-center shadow-2xl shadow-gold/20 group-hover:scale-110 transition duration-500">
+            <i data-lucide="heart" class="w-9 h-9 text-champagne fill-champagne/20"></i>
+          </div>
+          <p class="font-cormorant italic text-2xl text-champagne mt-6">
+            A Private Letter for
+          </p>
+          <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">
+            Jannatul Ferdous Minha
+          </h3>
+          <p class="text-xs uppercase tracking-[0.22em] text-ivory/50 mt-6 inline-flex items-center gap-2">
+            <span>Tap to break the seal</span>
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold"></i>
+          </p>
+        </div>
+
+        <!-- Opened Letter Paper State -->
+        <div id="envelope-open" class="hidden letter-paper rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+          <!-- Decorative Corner Borders -->
+          <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-gold/50 rounded-tl-lg"></div>
+          <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-gold/50 rounded-tr-lg"></div>
+          <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-gold/50 rounded-bl-lg"></div>
+          <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-gold/50 rounded-br-lg"></div>
+
+          <div class="space-y-5 font-cormorant text-lg sm:text-xl leading-relaxed text-[#331420]">
+            <p class="text-sm font-sans uppercase tracking-[0.2em] text-[#8c5a2b] text-right">
+              December 26, 2026
+            </p>
+
+            <h3 class="font-serif text-2xl sm:text-3xl text-[#4d1328] font-bold">
+              Happy Birthday to you, Minha, my Queen,
+            </h3>
+
+            <p>
+              At the quiet, blessed hour of Fajr on December 26, 2000, the world greeted the dawn with a gift more radiant than the morning light itself—you. Ever since that day, the universe has been a gentler place. And if someone had told me that a single moment on <em>two strangers.bd</em> would change the entire rhythm of my heart, I might not have believed them. Yet here I am, writing to the most extraordinary soul I have ever known.
+            </p>
+
+            <p>
+              I am unbelievably lucky to have you in my life. In a world that is often loud and rushed, you are my peace. Having someone whose thoughts mirror my own, whose heart feels so familiar it seems like we have known each other for a thousand years, is a gift I will never stop thanking destiny for.
+            </p>
+
+            <p>
+              On your birthday today, I wish you all the very best for the future. May every dream you carry in your heart—and every dream we share—blossom into something breathtaking. May your smile never fade, may laughter always find its way to you, and may this birthday be as magical, radiant, and unforgettable as you are.
+            </p>
+
+            <p class="italic text-[#5e1c34] font-semibold">
+              Here is my promise to you: no matter how many seasons pass or where life takes us, I will always be rooting for you, standing beside you, and cherishing the incredible woman you are. You will always be my best friend, my favorite thought, and my Queen.
+            </p>
+
+            <div class="pt-4 border-t border-gold/30 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p class="text-sm font-sans text-[#6e4050]">With all my heart & endless love,</p>
+                <p class="font-serif italic text-2xl text-[#4d1328] mt-1">Forever Yours, Sajjad Hossain Mahir</p>
+              </div>
+              <button onclick="navigateTo('gratitude')" class="px-6 py-2.5 rounded-full bg-[#4d1328] text-champagne font-sans text-xs tracking-widest uppercase hover:bg-[#380d1d] transition inline-flex items-center justify-center gap-2">
+                <span>Next Page</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: GRATITUDE & WISHES (#gratitude)
+    =========================================== -->
+    <section id="gratitude" class="page-view">
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+        <p class="text-xs tracking-[0.25em] uppercase text-gold">Chapter Three • Gratitude & Celebration</p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-gold-shimmer font-bold">
+          A Thank You to Heaven & Your Parents
+        </h2>
+      </div>
+
+      <!-- Tribute Card for Uncle & Aunty -->
+      <div class="glass-card rounded-3xl p-8 sm:p-10 max-w-3xl mx-auto text-center space-y-5 mb-10">
+        <div class="w-14 h-14 mx-auto rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center">
+          <i data-lucide="heart-handshake" class="w-7 h-7 text-gold"></i>
+        </div>
+        <h3 class="font-serif text-2xl sm:text-3xl text-champagne">
+          Dear Uncle & Aunty
+        </h3>
+        <p class="font-cormorant text-xl sm:text-2xl text-ivory/90 leading-relaxed italic">
+          “Thank you, Uncle and Aunty, for bringing this angel onto Earth.”
+        </p>
+        <p class="text-sm sm:text-base text-ivory/75 leading-relaxed max-w-xl mx-auto font-light">
+          On December 26, 2000, right as the world woke to the peaceful light of Fajr, you brought the greatest blessing into this world—Jannatul Ferdous Minha. She has been that exact same quiet morning light in my life ever since. Because of your love and guidance, the world is blessed with someone so kind, graceful, and radiant. May you both always be blessed with good health, peace, and endless pride in the wonderful daughter you raised.
+        </p>
+      </div>
+
+      <!-- Interactive Birthday Cake & Make a Wish -->
+      <div class="glass-card rounded-3xl p-8 max-w-xl mx-auto text-center space-y-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-champagne/80">Close Your Eyes & Make a Wish</p>
+
+        <!-- Minimalist Royal SVG Cake + Glowing Flame -->
+        <div class="relative flex flex-col items-center justify-center pt-4">
+          <div id="candle-flame" class="flame mb-1"></div>
+          <!-- Candle Stick -->
+          <div class="w-3 h-10 rounded-t-sm bg-gradient-to-b from-champagne to-gold"></div>
+          <!-- Top Cake Tier -->
+          <div class="w-32 h-10 rounded-t-2xl bg-gradient-to-b from-[#f5d0d6] to-[#d48a9c] border-t-4 border-ivory/70 shadow-inner"></div>
+          <!-- Bottom Cake Tier -->
+          <div class="w-48 h-12 rounded-t-xl rounded-b-lg bg-gradient-to-b from-[#6b2139] to-[#3d1324] border-t-4 border-gold/60 shadow-2xl"></div>
+          <!-- Plate -->
+          <div class="w-60 h-3 rounded-full bg-gradient-to-r from-gold/30 via-champagne to-gold/30 mt-0.5 shadow-lg"></div>
+        </div>
+
+        <p id="wish-message" class="font-cormorant italic text-xl text-blush min-h-[28px]">
+          Tap the button below to blow out the candle & celebrate!
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <button onclick="blowCandle()" class="px-7 py-3.5 rounded-full border border-gold/45 text-champagne hover:bg-gold/15 transition text-xs uppercase tracking-widest flex items-center gap-2">
+            <i data-lucide="wind" class="w-4 h-4"></i>
+            <span>Make a Wish & Blow</span>
+          </button>
+
+          <button onclick="launchConfetti()" class="btn-royal px-8 py-3.5 rounded-full text-xs font-semibold uppercase tracking-widest flex items-center gap-2">
+            <span>Celebrate Minha 🎉</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Tribute -->
+      <footer class="text-center mt-14 pt-6 border-t border-gold/15">
+        <p class="font-cormorant italic text-lg text-champagne/90">
+          Made with endless love by <span class="text-gold not-italic font-semibold">Sajjad Hossain Mahir</span> for Jannatul Ferdous Minha • Happy Birthday
+        </p>
+        <p class="text-xs text-ivory/40 mt-2">
+          Two Strangers • One Soul • Forever
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Navigation Bar -->
+  <nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 nav-pill rounded-full p-1.5 flex items-center gap-1 sm:gap-2">
+    <button data-nav="home" onclick="navigateTo('home')" class="nav-link active px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm text-ivory/75 hover:text-ivory transition flex items-center gap-2 border border-transparent">
+      <i data-lucide="home" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Home</span>
+    </button>
+    <button data-nav="story" onclick="navigateTo('story')" class="nav-link px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm text-ivory/75 hover:text-ivory transition flex items-center gap-2 border border-transparent">
+      <i data-lucide="sparkles" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Our Story</span>
+    </button>
+    <button data-nav="letter" onclick="navigateTo('letter')" class="nav-link px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm text-ivory/75 hover:text-ivory transition flex items-center gap-2 border border-transparent">
+      <i data-lucide="mail-open" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Letter</span>
+    </button>
+    <button data-nav="gratitude" onclick="navigateTo('gratitude')" class="nav-link px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm text-ivory/75 hover:text-ivory transition flex items-center gap-2 border border-transparent">
+      <i data-lucide="cake" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Wishes</span>
+    </button>
+  </nav>
+
+  <!-- JavaScript: Navigation, Envelope, Photo Preview, Ambient Particles & Confetti -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // SPA Multi-Page Navigation
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.remove('active');
+      });
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Update URL hash gracefully
+      history.replaceState(null, null, '#' + pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Handle initial hash on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['home', 'story', 'letter', 'gratitude'].includes(hash)) {
+        navigateTo(hash);
+      }
+    });
+
+    // Envelope Open Interaction
+    function openLetter() {
+      const closed = document.getElementById('envelope-closed');
+      const opened = document.getElementById('envelope-open');
+      closed.style.opacity = '0';
+      closed.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        closed.classList.add('hidden');
+        opened.classList.remove('hidden');
+        opened.style.animation = 'fadeSlideIn 0.8s forwards ease-out';
+        launchConfetti(45);
+      }, 300);
+    }
+
+    // Candle Blow Interaction
+    let candleBlown = false;
+    function blowCandle() {
+      const flame = document.getElementById('candle-flame');
+      const message = document.getElementById('wish-message');
+      if (!candleBlown) {
+        flame.classList.add('extinguished');
+        message.textContent = '✨ May every single wish of yours come true, my Queen! ✨';
+        candleBlown = true;
+        launchConfetti(140);
+      } else {
+        flame.classList.remove('extinguished');
+        message.textContent = 'Candle relit! Make another wish anytime.';
+        candleBlown = false;
+      }
+    }
+
+    /* ==========================================
+       AMBIENT GOLDEN & ROSE BOKEH PARTICLES
+    =========================================== */
+    const ambientCanvas = document.getElementById('ambient-canvas');
+    const aCtx = ambientCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function createAmbientParticles() {
+      particles = [];
+      const count = Math.min(45, Math.floor(window.innerWidth / 25));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * ambientCanvas.width,
+          y: Math.random() * ambientCanvas.height,
+          r: Math.random() * 3.2 + 0.8,
+          dx: (Math.random() - 0.5) * 0.35,
+          dy: -(Math.random() * 0.45 + 0.15),
+          alpha: Math.random() * 0.5 + 0.15,
+          color: Math.random() > 0.35 ? '212, 175, 55' : '245, 208, 214',
+        });
+      }
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.y < -10) {
+          p.y = ambientCanvas.height + 10;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        aCtx.beginPath();
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+        aCtx.shadowBlur = 12;
+        aCtx.shadowColor = `rgba(${p.color}, 0.8)`;
+        aCtx.fill();
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    /* ==========================================
+       GOLDEN & ROSE CONFETTI CELEBRATION
+    =========================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiPieces = [];
+
+    function launchConfetti(amount = 120) {
+      const colors = ['#d4af37', '#f3e5ab', '#f5d0d6', '#d48a9c', '#ffffff'];
+      for (let i = 0; i < amount; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 120,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: Math.random() * 4 + 2.5,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 8,
+          opacity: 1,
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach((c, idx) => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.rot += c.vRot;
+        if (c.y > confettiCanvas.height - 60) {
+          c.opacity -= 0.025;
+        }
+        cCtx.save();
+        cCtx.translate(c.x, c.y);
+        cCtx.rotate((c.rot * Math.PI) / 180);
+        cCtx.globalAlpha = Math.max(0, c.opacity);
+        cCtx.fillStyle = c.color;
+        cCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        cCtx.restore();
+
+        if (c.opacity <= 0) confettiPieces.splice(idx, 1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      createAmbientParticles();
+    });
+
+    window.onload = function() {
+      resizeCanvases();
+      createAmbientParticles();
+      animateAmbient();
+      animateConfetti();
+    };
+  </script>
+</body>
+</html>
